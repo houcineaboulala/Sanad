@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar-MA">
+<head>
+<meta charset="utf-8">
+<title>Sanad – Mosa3id AI</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5c55">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sanad">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ea; --surface:#ffffff; --ink:#14232b; --muted:#5d6d73; --line:#dcd8cc;
+  --brand:#0f5c55; --brand-ink:#ffffff; --user:#0f5c55; --user-ink:#fff; --ai:#ffffff;
+  --sun:#e0a030; --err:#b3361f;
+  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box; color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1a1d; --surface:#17272b; --ink:#eaf0ee; --muted:#9db0b1; --line:#2a3d41;
+    --brand:#3fb8a8; --brand-ink:#08201d; --user:#1f7a70; --user-ink:#fff; --ai:#17272b; --sun:#f0b84a; --err:#ff8a73;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1a1d; --surface:#17272b; --ink:#eaf0ee; --muted:#9db0b1; --line:#2a3d41;
+  --brand:#3fb8a8; --brand-ink:#08201d; --user:#1f7a70; --user-ink:#fff; --ai:#17272b; --sun:#f0b84a; --err:#ff8a73;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.app{display:flex;flex-direction:column;height:100%;max-width:760px;margin:0 auto}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font:700 20px var(--head)}
+header h1{margin:0;font:700 20px/1.1 var(--head);letter-spacing:-.01em}
+header p{margin:0;font-size:13px;color:var(--muted)}
+.spacer{flex:1}
+.icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 12px;font:500 14px var(--body);cursor:pointer}
+.icon-btn:hover{border-color:var(--brand)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.modes{display:flex;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.mode{flex:1;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:8px 12px;font:600 14px var(--body);cursor:pointer}
+.mode[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+main{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.empty{margin:auto 0;padding:8px 0}
+.empty h2{font:700 28px/1.15 var(--head);margin:0 0 8px;letter-spacing:-.02em}
+.empty p{margin:0 0 16px;color:var(--muted);max-width:46ch}
+.starters{display:flex;flex-wrap:wrap;gap:8px}
+.starter{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 14px;font:500 14px var(--body);cursor:pointer;text-align:start}
+.starter:hover{border-color:var(--sun)}
+.msg{max-width:88%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.user{align-self:flex-end;background:var(--user);color:var(--user-ink);border-end-end-radius:4px}
+.msg.ai{align-self:flex-start;background:var(--ai);border:1px solid var(--line);border-end-start-radius:4px}
+.msg.err{border-color:var(--err);color:var(--err)}
+.tools{align-self:flex-start;margin-top:-6px}
+.tools button{border:0;background:none;color:var(--muted);font:500 13px var(--body);cursor:pointer;padding:2px 6px}
+.tools button:hover{color:var(--brand)}
+footer{padding:10px 16px 14px;border-top:1px solid var(--line)}
+.row{display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;resize:none;max-height:140px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:11px 14px;font:16px/1.4 var(--body)}
+textarea::placeholder{color:var(--muted)}
+.send{border:0;background:var(--brand);color:var(--brand-ink);border-radius:14px;padding:0 18px;height:44px;font:700 15px var(--body);cursor:pointer}
+.send:disabled{opacity:.5;cursor:default}
+.install{display:none;margin:0 0 8px;font-size:13px;color:var(--muted)}
+.install.show{display:block}
+@media (prefers-reduced-motion: no-preference){.dot{animation:p 1s infinite}}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sun)}
+@keyframes p{50%{opacity:.25}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo" aria-hidden="true">S</div>
+    <div><h1>Sanad</h1><p>Mosa3id dyalek, kay jaweb o kay 7el</p></div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="clear" type="button">Jdid</button>
+  </header>
+  <div class="modes" role="group" aria-label="Noo3 d l mosa3ada">
+    <button class="mode" type="button" data-mode="general" aria-pressed="true">3am</button>
+    <button class="mode" type="button" data-mode="business" aria-pressed="false">Khdma o business</button>
+  </div>
+  <main id="log" aria-live="polite"></main>
+  <footer>
+    <div class="install" id="install">Bach tkhdem biha b7al app: men menu d l navigateur khtar « Zid l l’écran d’accueil ».</div>
+    <div class="row">
+      <textarea id="box" rows="1" placeholder="Kteb so2alek hna..." aria-label="Ras alek"></textarea>
+      <button class="send" id="send" type="button">Sift</button>
+    </div>
+  </footer>
+</div>
+<script>
+(function(){
+  var SYS = "Nta Sanad, mosa3id AI dkhi o 3amli. Jaweb dima b nafs l logha lli kteb biha l mosta3mil (Darija maghribiya ila kteb b Darija, Fran\u00e7ais, English, wla l3arabiya). Kon wad7, mokhtasar, o 3amli: 3ti 7olool o khotowat, machi kalam 3am. Ila so2al ghamed, jaweb b afdal fahm o soqsi sou2al wa7ed ghir ila darouri.";
+  var BIZ = " L mosta3mil f wad3 'khdma o business': rkkez 3la afkar, plans, messages l zboun, tas3ir, tasswiq, o 7ol l machakil dyal mchrou3 sghir wla chariqa. Ila talab message, kteb nass jahez lil nasikh.";
+  var STARTERS = {
+    general:["Chrh liya chi 7aja b tabsit","3awnni nqrr bin joj khyarat","Kteb liya email moharrir","Fkr m3aya f chi mochkil"],
+    business:["3tini 10 d l afkar dyal mchrou3 sghir","Dir liya plan dyal 30 yom l mchrou3i","Kteb message l zboun ta2akhr f l khlas","Kifach n7ded taman l khidma dyali"]
+  };
+  var mode="general", msgs=[], busy=false, ctl=null, sample=null;
+  var log=document.getElementById("log"), box=document.getElementById("box"), send=document.getElementById("send");
+
+  function load(){ try{ var s=localStorage.getItem("sanad:v1"); if(s){var o=JSON.parse(s); if(Array.isArray(o.msgs)) msgs=o.msgs; if(o.mode) mode=o.mode;} }catch(e){} }
+  function save(){ try{ localStorage.setItem("sanad:v1", JSON.stringify({msgs:msgs.slice(-40),mode:mode})); }catch(e){} }
+
+  function bubble(role,text){ var d=document.createElement("div"); d.className="msg "+role; d.textContent=text; log.appendChild(d); return d; }
+  function toolsFor(text){
+    var t=document.createElement("div"); t.className="tools";
+    var b=document.createElement("button"); b.type="button"; b.textContent="Copier";
+    b.onclick=function(){ try{ navigator.clipboard.writeText(text).then(function(){b.textContent="Tcopa"; setTimeout(function(){b.textContent="Copier";},1500);}); }catch(e){} };
+    t.appendChild(b); log.appendChild(t);
+  }
+  function scroll(){ log.scrollTop=log.scrollHeight; }
+
+  function render(){
+    log.textContent="";
+    document.querySelectorAll(".mode").forEach(function(m){ m.setAttribute("aria-pressed", String(m.dataset.mode===mode)); });
+    if(!msgs.length){
+      var e=document.createElement("div"); e.className="empty";
+      var h=document.createElement("h2"); h.textContent = mode==="business" ? "Chno bghiti ndiro l mchrou3ek lyoum?" : "Ssewlni 3la ay haja.";
+      var p=document.createElement("p"); p.textContent = mode==="business" ? "Afkar, plans, messages l zbonin, tas3ir: ktebha b Darija wla b Fran\u00e7ais." : "Chrh, ktaba, tarjama, qarar: ktebha b Darija wla b ay logha.";
+      var s=document.createElement("div"); s.className="starters";
+      STARTERS[mode].forEach(function(q){ var b=document.createElement("button"); b.type="button"; b.className="starter"; b.textContent=q; b.onclick=function(){ ask(q); }; s.appendChild(b); });
+      e.appendChild(h); e.appendChild(p); e.appendChild(s); log.appendChild(e); return;
+    }
+    msgs.forEach(function(m){ bubble(m.role==="user"?"user":"ai", m.content); if(m.role!=="user") toolsFor(m.content); });
+    scroll();
+  }
+
+  async function ask(text){
+    text=(text||"").trim(); if(!text||busy) return;
+    busy=true; send.disabled=true; box.value=""; box.style.height="auto";
+    msgs.push({role:"user",content:text}); render();
+    var out=bubble("ai",""); var dot=document.createElement("span"); dot.className="dot"; out.appendChild(dot); scroll();
+    var history=msgs.slice(-20).map(function(m){return {role:m.role,content:m.content};});
+    history[0]={role:"user",content:"[Ta3limat: "+SYS+(mode==="business"?BIZ:"")+"]\n\n"+history[0].content};
+    if(history[0].role!=="user") history.shift();
+    ctl=new AbortController();
+    try{
+      var res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history}),signal:ctl.signal});
+      var j=await res.json(); if(!res.ok) throw {code:res.status===429?"rate_limited":"err"};
+      var final=j.text||"";
+      out.textContent=final; msgs.push({role:"assistant",content:final}); save(); toolsFor(final); scroll();
+    }catch(e){
+      out.className="msg ai err";
+      out.textContent = (e&&e.code==="rate_limited") ? "Bezzaf d t talabat. Jarreb mn b3d chwiya." : (e&&e.code==="not_granted") ? "Khass t3ti l idn bach l AI ykhdem." : "w9e3 mochkil. Awed jarreb.";
+      msgs.pop(); save();
+    }
+    busy=false; send.disabled=false; box.focus();
+  }
+
+  document.getElementById("clear").onclick=function(){ if(ctl) ctl.abort(); msgs=[]; save(); busy=false; send.disabled=false; render(); };
+  document.querySelectorAll(".mode").forEach(function(b){ b.onclick=function(){ mode=b.dataset.mode; save(); if(!msgs.length) render(); else document.querySelectorAll(".mode").forEach(function(m){ m.setAttribute("aria-pressed", String(m.dataset.mode===mode)); }); }; });
+  send.onclick=function(){ ask(box.value); };
+  box.addEventListener("keydown",function(e){ if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); ask(box.value); } });
+  box.addEventListener("input",function(){ box.style.height="auto"; box.style.height=Math.min(box.scrollHeight,140)+"px"; });
+
+  if(/Android|iPhone|iPad/i.test(navigator.userAgent) && !window.matchMedia("(display-mode: standalone)").matches){ document.getElementById("install").classList.add("show"); }
+
+  load(); render();
+  if("serviceWorker" in navigator){ navigator.serviceWorker.register("/sw.js").catch(function(){}); }
+})();
+</script>
+</body>
+</html>
